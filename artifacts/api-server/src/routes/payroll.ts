@@ -97,7 +97,12 @@ router.post("/payroll", async (req, res): Promise<void> => {
     res.status(400).json({ error: parsed.error.message });
     return;
   }
-  const [record] = await db.insert(payrollTable).values(parsed.data).returning();
+  const [record] = await db.insert(payrollTable).values({
+    ...parsed.data,
+    baseSalary: String(parsed.data.baseSalary),
+    bonus: parsed.data.bonus != null ? String(parsed.data.bonus) : undefined,
+    deductions: parsed.data.deductions != null ? String(parsed.data.deductions) : undefined,
+  }).returning();
   await db.insert(activityTable).values({
     type: "payroll_created",
     description: `Payroll record created for month ${record.month}/${record.year}`,

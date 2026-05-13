@@ -42,6 +42,7 @@ import type {
   PayrollInput,
   PayrollRecord,
   PayrollUpdate,
+  RoleChangeLogEntry,
   UserRole,
   UserRoleUpdate,
   Workflow,
@@ -3004,3 +3005,78 @@ export const useUpdateUserRole = <
 > => {
   return useMutation(getUpdateUserRoleMutationOptions(options));
 };
+
+/**
+ * @summary List role change audit log (admin only)
+ */
+export const getListRoleChangeLogUrl = () => {
+  return `/api/role-change-log`;
+};
+
+export const listRoleChangeLog = async (
+  options?: RequestInit,
+): Promise<RoleChangeLogEntry[]> => {
+  return customFetch<RoleChangeLogEntry[]>(getListRoleChangeLogUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getListRoleChangeLogQueryKey = () => {
+  return [`/api/role-change-log`] as const;
+};
+
+export const getListRoleChangeLogQueryOptions = <
+  TData = Awaited<ReturnType<typeof listRoleChangeLog>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listRoleChangeLog>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getListRoleChangeLogQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof listRoleChangeLog>>
+  > = ({ signal }) => listRoleChangeLog({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof listRoleChangeLog>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ListRoleChangeLogQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listRoleChangeLog>>
+>;
+export type ListRoleChangeLogQueryError = ErrorType<unknown>;
+
+/**
+ * @summary List role change audit log (admin only)
+ */
+
+export function useListRoleChangeLog<
+  TData = Awaited<ReturnType<typeof listRoleChangeLog>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listRoleChangeLog>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getListRoleChangeLogQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}

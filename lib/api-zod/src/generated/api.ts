@@ -676,3 +676,20 @@ export const UpdateUserRoleResponse = zod.object({
   employeeId: zod.number().nullish(),
   createdAt: zod.string(),
 });
+
+/**
+ * @summary List role change audit log (admin only)
+ */
+export const ListRoleChangeLogResponseItem = zod.object({
+  id: zod.number(),
+  changedByClerkUserId: zod.string(),
+  targetClerkUserId: zod.string(),
+  fromRole: zod.enum(["admin", "manager", "employee"]),
+  toRole: zod.enum(["admin", "manager", "employee"]),
+  fromDepartmentId: zod.number().nullish(),
+  toDepartmentId: zod.number().nullish(),
+  changedAt: zod.string(),
+});
+export const ListRoleChangeLogResponse = zod.array(
+  ListRoleChangeLogResponseItem,
+);

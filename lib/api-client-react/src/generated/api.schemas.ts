@@ -500,6 +500,37 @@ export interface UserRoleUpdate {
   employeeId?: number | null;
 }
 
+export type RoleChangeLogEntryFromRole =
+  (typeof RoleChangeLogEntryFromRole)[keyof typeof RoleChangeLogEntryFromRole];
+
+export const RoleChangeLogEntryFromRole = {
+  admin: "admin",
+  manager: "manager",
+  employee: "employee",
+} as const;
+
+export type RoleChangeLogEntryToRole =
+  (typeof RoleChangeLogEntryToRole)[keyof typeof RoleChangeLogEntryToRole];
+
+export const RoleChangeLogEntryToRole = {
+  admin: "admin",
+  manager: "manager",
+  employee: "employee",
+} as const;
+
+export interface RoleChangeLogEntry {
+  id: number;
+  changedByClerkUserId: string;
+  targetClerkUserId: string;
+  fromRole: RoleChangeLogEntryFromRole;
+  toRole: RoleChangeLogEntryToRole;
+  /** @nullable */
+  fromDepartmentId?: number | null;
+  /** @nullable */
+  toDepartmentId?: number | null;
+  changedAt: string;
+}
+
 export type ListEmployeesParams = {
   /**
    * @nullable

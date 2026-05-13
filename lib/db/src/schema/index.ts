@@ -6,3 +6,4 @@ export * from "./attendance";
 export * from "./workflows";
 export * from "./activity";
 export * from "./user_roles";
+export * from "./role_change_log";

@@ -701,6 +701,21 @@ paths:
         "404":
           description: User role not found
 
+  /role-change-log:
+    get:
+      operationId: listRoleChangeLog
+      tags: [userRoles]
+      summary: List role change audit log (admin only)
+      responses:
+        "200":
+          description: Audit log of role changes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RoleChangeLogEntry"
+
 components:
   schemas:
     HealthStatus:
@@ -1199,3 +1214,26 @@ components:
           type: ["integer", "null"]
         employeeId:
           type: ["integer", "null"]
+
+    RoleChangeLogEntry:
+      type: object
+      required: [id, changedByClerkUserId, targetClerkUserId, fromRole, toRole, changedAt]
+      properties:
+        id:
+          type: integer
+        changedByClerkUserId:
+          type: string
+        targetClerkUserId:
+          type: string
+        fromRole:
+          type: string
+          enum: [admin, manager, employee]
+        toRole:
+          type: string
+          enum: [admin, manager, employee]
+        fromDepartmentId:
+          type: ["integer", "null"]
+        toDepartmentId:
+          type: ["integer", "null"]
+        changedAt:
+          type: string

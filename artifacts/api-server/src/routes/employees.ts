@@ -94,7 +94,10 @@ router.post("/employees", async (req, res): Promise<void> => {
     res.status(400).json({ error: parsed.error.message });
     return;
   }
-  const [emp] = await db.insert(employeesTable).values(parsed.data).returning();
+  const [emp] = await db.insert(employeesTable).values({
+    ...parsed.data,
+    salary: parsed.data.salary != null ? String(parsed.data.salary) : null,
+  }).returning();
   await db.insert(activityTable).values({
     type: "employee_created",
     description: `New employee ${emp.firstName} ${emp.lastName} added`,
@@ -149,7 +152,10 @@ router.patch("/employees/:id", async (req, res): Promise<void> => {
   }
   const [emp] = await db
     .update(employeesTable)
-    .set(parsed.data)
+    .set({
+      ...parsed.data,
+      salary: parsed.data.salary != null ? String(parsed.data.salary) : undefined,
+    })
     .where(eq(employeesTable.id, params.data.id))
     .returning();
   if (!emp) {
