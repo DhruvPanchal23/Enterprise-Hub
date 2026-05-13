@@ -50,6 +50,36 @@ router.get("/payroll", async (req, res): Promise<void> => {
     return;
   }
   const { employeeId, month, year, status } = queryParams.data;
+  const { role, departmentId: userDeptId, employeeId: userEmpId } = req.authCtx!;
+
+  // Employees see only their own payroll
+  if (role === "employee") {
+    if (!userEmpId) { res.json([]); return; }
+    const conditions = [eq(payrollTable.employeeId, userEmpId)];
+    if (month != null) conditions.push(eq(payrollTable.month, month));
+    if (year != null) conditions.push(eq(payrollTable.year, year));
+    if (status) conditions.push(eq(payrollTable.status, status));
+    const records = await db.select().from(payrollTable).where(and(...conditions)).orderBy(payrollTable.year, payrollTable.month);
+    const enriched = await enrichPayroll(records);
+    res.json(ListPayrollResponse.parse(enriched));
+    return;
+  }
+
+  // Managers see only their department's employees' payroll
+  if (role === "manager" && userDeptId != null) {
+    const deptEmps = await db.select({ id: employeesTable.id }).from(employeesTable).where(eq(employeesTable.departmentId, userDeptId));
+    const deptEmpIds = deptEmps.map(e => e.id);
+    if (deptEmpIds.length === 0) { res.json([]); return; }
+    const mgrConditions: ReturnType<typeof eq>[] = [sql`${payrollTable.employeeId} = ANY(ARRAY[${sql.join(deptEmpIds.map(id => sql`${id}`), sql`, `)}]::int[])`];
+    if (month != null) mgrConditions.push(eq(payrollTable.month, month));
+    if (year != null) mgrConditions.push(eq(payrollTable.year, year));
+    if (status) mgrConditions.push(eq(payrollTable.status, status));
+    const records = await db.select().from(payrollTable).where(and(...mgrConditions)).orderBy(payrollTable.year, payrollTable.month);
+    const enriched = await enrichPayroll(records);
+    res.json(ListPayrollResponse.parse(enriched));
+    return;
+  }
+
   const conditions = [];
   if (employeeId != null) conditions.push(eq(payrollTable.employeeId, employeeId));
   if (month != null) conditions.push(eq(payrollTable.month, month));

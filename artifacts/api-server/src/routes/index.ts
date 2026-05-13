@@ -7,10 +7,14 @@ import payrollRouter from "./payroll";
 import attendanceRouter from "./attendance";
 import workflowsRouter from "./workflows";
 import dashboardRouter from "./dashboard";
+import userRolesRouter from "./user-roles";
+import { requireAuth } from "../middlewares/requireAuth";
 
 const router: IRouter = Router();
 
 router.use(healthRouter);
+router.use(requireAuth);
+router.use(userRolesRouter);
 router.use(employeesRouter);
 router.use(departmentsRouter);
 router.use(branchesRouter);

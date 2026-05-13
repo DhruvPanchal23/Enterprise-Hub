@@ -22,9 +22,35 @@ router.get("/employees", async (req, res): Promise<void> => {
   }
 
   const { departmentId, branchId, status, search } = queryParams.data;
+  const { role, departmentId: userDeptId, employeeId: userEmpId } = req.authCtx!;
+
+  // Employees can only see themselves
+  if (role === "employee") {
+    if (!userEmpId) {
+      res.json([]);
+      return;
+    }
+    const [emp] = await db.select().from(employeesTable).where(eq(employeesTable.id, userEmpId));
+    if (!emp) { res.json([]); return; }
+    let departmentName = null, branchName = null;
+    if (emp.departmentId) {
+      const [d] = await db.select().from(departmentsTable).where(eq(departmentsTable.id, emp.departmentId));
+      departmentName = d?.name ?? null;
+    }
+    if (emp.branchId) {
+      const [b] = await db.select().from(branchesTable).where(eq(branchesTable.id, emp.branchId));
+      branchName = b?.name ?? null;
+    }
+    res.json(ListEmployeesResponse.parse([{ ...emp, salary: emp.salary ? parseFloat(emp.salary) : null, departmentName, branchName }]));
+    return;
+  }
 
   const conditions = [];
-  if (departmentId != null) conditions.push(eq(employeesTable.departmentId, departmentId));
+  // Managers see only their department
+  if (role === "manager" && userDeptId != null) {
+    conditions.push(eq(employeesTable.departmentId, userDeptId));
+  }
+  if (departmentId != null && role === "admin") conditions.push(eq(employeesTable.departmentId, departmentId));
   if (branchId != null) conditions.push(eq(employeesTable.branchId, branchId));
   if (status) conditions.push(eq(employeesTable.status, status));
   if (search) {
