@@ -21,6 +21,7 @@ import {
   Shield,
   UserCircle,
   ChevronDown,
+  Settings,
 } from "lucide-react";
 import { useRole } from "@/hooks/use-role";
 import {
@@ -43,6 +44,7 @@ const allNavItems = [
   { href: "/payroll", label: "Payroll", icon: Banknote, roles: ["admin", "manager", "employee"] },
   { href: "/attendance", label: "Attendance", icon: CalendarCheck, roles: ["admin", "manager", "employee"] },
   { href: "/workflows", label: "Workflows", icon: KanbanSquare, roles: ["admin", "manager"] },
+  { href: "/settings", label: "Settings", icon: Settings, roles: ["admin"] },
 ];
 
 const roleColors: Record<string, string> = {

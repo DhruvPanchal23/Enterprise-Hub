@@ -465,6 +465,41 @@ export interface ActivityItem {
   createdAt: string;
 }
 
+export type UserRoleRole = (typeof UserRoleRole)[keyof typeof UserRoleRole];
+
+export const UserRoleRole = {
+  admin: "admin",
+  manager: "manager",
+  employee: "employee",
+} as const;
+
+export interface UserRole {
+  clerkUserId: string;
+  role: UserRoleRole;
+  /** @nullable */
+  departmentId?: number | null;
+  /** @nullable */
+  employeeId?: number | null;
+  createdAt: string;
+}
+
+export type UserRoleUpdateRole =
+  (typeof UserRoleUpdateRole)[keyof typeof UserRoleUpdateRole];
+
+export const UserRoleUpdateRole = {
+  admin: "admin",
+  manager: "manager",
+  employee: "employee",
+} as const;
+
+export interface UserRoleUpdate {
+  role?: UserRoleUpdateRole;
+  /** @nullable */
+  departmentId?: number | null;
+  /** @nullable */
+  employeeId?: number | null;
+}
+
 export type ListEmployeesParams = {
   /**
    * @nullable

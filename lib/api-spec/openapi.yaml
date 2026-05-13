@@ -23,6 +23,8 @@ tags:
     description: Operational workflows
   - name: dashboard
     description: Dashboard analytics
+  - name: userRoles
+    description: User role management
 
 paths:
   /healthz:
@@ -657,6 +659,48 @@ paths:
                 items:
                   $ref: "#/components/schemas/ActivityItem"
 
+  /user-roles:
+    get:
+      operationId: listUserRoles
+      tags: [userRoles]
+      summary: List all user roles (admin only)
+      responses:
+        "200":
+          description: List of user roles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserRole"
+
+  /user-roles/{clerkUserId}:
+    patch:
+      operationId: updateUserRole
+      tags: [userRoles]
+      summary: Update a user's role (admin only)
+      parameters:
+        - name: clerkUserId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRoleUpdate"
+      responses:
+        "200":
+          description: Updated user role
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserRole"
+        "404":
+          description: User role not found
+
 components:
   schemas:
     HealthStatus:
@@ -1128,3 +1172,30 @@ components:
           type: ["string", "null"]
         createdAt:
           type: string
+
+    UserRole:
+      type: object
+      required: [clerkUserId, role, createdAt]
+      properties:
+        clerkUserId:
+          type: string
+        role:
+          type: string
+          enum: [admin, manager, employee]
+        departmentId:
+          type: ["integer", "null"]
+        employeeId:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+
+    UserRoleUpdate:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [admin, manager, employee]
+        departmentId:
+          type: ["integer", "null"]
+        employeeId:
+          type: ["integer", "null"]

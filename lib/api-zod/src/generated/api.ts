@@ -643,3 +643,36 @@ export const GetRecentActivityResponseItem = zod.object({
 export const GetRecentActivityResponse = zod.array(
   GetRecentActivityResponseItem,
 );
+
+/**
+ * @summary List all user roles (admin only)
+ */
+export const ListUserRolesResponseItem = zod.object({
+  clerkUserId: zod.string(),
+  role: zod.enum(["admin", "manager", "employee"]),
+  departmentId: zod.number().nullish(),
+  employeeId: zod.number().nullish(),
+  createdAt: zod.string(),
+});
+export const ListUserRolesResponse = zod.array(ListUserRolesResponseItem);
+
+/**
+ * @summary Update a user's role (admin only)
+ */
+export const UpdateUserRoleParams = zod.object({
+  clerkUserId: zod.coerce.string(),
+});
+
+export const UpdateUserRoleBody = zod.object({
+  role: zod.enum(["admin", "manager", "employee"]).optional(),
+  departmentId: zod.number().nullish(),
+  employeeId: zod.number().nullish(),
+});
+
+export const UpdateUserRoleResponse = zod.object({
+  clerkUserId: zod.string(),
+  role: zod.enum(["admin", "manager", "employee"]),
+  departmentId: zod.number().nullish(),
+  employeeId: zod.number().nullish(),
+  createdAt: zod.string(),
+});

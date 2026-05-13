@@ -19,6 +19,7 @@ import Branches from "./pages/branches";
 import Payroll from "./pages/payroll";
 import Attendance from "./pages/attendance";
 import Workflows from "./pages/workflows";
+import Settings from "./pages/settings";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -199,6 +200,7 @@ function AppRoutes() {
             <Route path="/payroll" component={() => <ProtectedRoute component={Payroll} />} />
             <Route path="/attendance" component={() => <ProtectedRoute component={Attendance} />} />
             <Route path="/workflows" component={() => <ProtectedRoute component={Workflows} />} />
+            <Route path="/settings" component={() => <ProtectedRoute component={Settings} />} />
             <Route component={NotFound} />
           </Switch>
         </TooltipProvider>
