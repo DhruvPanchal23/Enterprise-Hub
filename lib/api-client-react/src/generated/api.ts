@@ -41,6 +41,7 @@ import type {
   PayrollByDepartment,
   PayrollInput,
   PayrollRecord,
+  PayrollRejectBody,
   PayrollUpdate,
   RoleChangeLogEntry,
   UserRole,
@@ -1760,6 +1761,345 @@ export const useUpdatePayroll = <
   TContext
 > => {
   return useMutation(getUpdatePayrollMutationOptions(options));
+};
+
+/**
+ * @summary Submit a payroll record for admin approval
+ */
+export const getSubmitPayrollUrl = (id: number) => {
+  return `/api/payroll/${id}/submit`;
+};
+
+export const submitPayroll = async (
+  id: number,
+  options?: RequestInit,
+): Promise<PayrollRecord> => {
+  return customFetch<PayrollRecord>(getSubmitPayrollUrl(id), {
+    ...options,
+    method: "POST",
+  });
+};
+
+export const getSubmitPayrollMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof submitPayroll>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof submitPayroll>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  const mutationKey = ["submitPayroll"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof submitPayroll>>,
+    { id: number }
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return submitPayroll(id, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type SubmitPayrollMutationResult = NonNullable<
+  Awaited<ReturnType<typeof submitPayroll>>
+>;
+
+export type SubmitPayrollMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Submit a payroll record for admin approval
+ */
+export const useSubmitPayroll = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof submitPayroll>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof submitPayroll>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  return useMutation(getSubmitPayrollMutationOptions(options));
+};
+
+/**
+ * @summary Approve a submitted payroll record
+ */
+export const getApprovePayrollUrl = (id: number) => {
+  return `/api/payroll/${id}/approve`;
+};
+
+export const approvePayroll = async (
+  id: number,
+  options?: RequestInit,
+): Promise<PayrollRecord> => {
+  return customFetch<PayrollRecord>(getApprovePayrollUrl(id), {
+    ...options,
+    method: "POST",
+  });
+};
+
+export const getApprovePayrollMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof approvePayroll>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof approvePayroll>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  const mutationKey = ["approvePayroll"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof approvePayroll>>,
+    { id: number }
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return approvePayroll(id, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type ApprovePayrollMutationResult = NonNullable<
+  Awaited<ReturnType<typeof approvePayroll>>
+>;
+
+export type ApprovePayrollMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Approve a submitted payroll record
+ */
+export const useApprovePayroll = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof approvePayroll>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof approvePayroll>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  return useMutation(getApprovePayrollMutationOptions(options));
+};
+
+/**
+ * @summary Reject a submitted payroll record
+ */
+export const getRejectPayrollUrl = (id: number) => {
+  return `/api/payroll/${id}/reject`;
+};
+
+export const rejectPayroll = async (
+  id: number,
+  payrollRejectBody: PayrollRejectBody,
+  options?: RequestInit,
+): Promise<PayrollRecord> => {
+  return customFetch<PayrollRecord>(getRejectPayrollUrl(id), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(payrollRejectBody),
+  });
+};
+
+export const getRejectPayrollMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof rejectPayroll>>,
+    TError,
+    { id: number; data: BodyType<PayrollRejectBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof rejectPayroll>>,
+  TError,
+  { id: number; data: BodyType<PayrollRejectBody> },
+  TContext
+> => {
+  const mutationKey = ["rejectPayroll"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof rejectPayroll>>,
+    { id: number; data: BodyType<PayrollRejectBody> }
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return rejectPayroll(id, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type RejectPayrollMutationResult = NonNullable<
+  Awaited<ReturnType<typeof rejectPayroll>>
+>;
+export type RejectPayrollMutationBody = BodyType<PayrollRejectBody>;
+export type RejectPayrollMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Reject a submitted payroll record
+ */
+export const useRejectPayroll = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof rejectPayroll>>,
+    TError,
+    { id: number; data: BodyType<PayrollRejectBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof rejectPayroll>>,
+  TError,
+  { id: number; data: BodyType<PayrollRejectBody> },
+  TContext
+> => {
+  return useMutation(getRejectPayrollMutationOptions(options));
+};
+
+/**
+ * @summary Mark an approved payroll record as paid
+ */
+export const getMarkPayrollPaidUrl = (id: number) => {
+  return `/api/payroll/${id}/pay`;
+};
+
+export const markPayrollPaid = async (
+  id: number,
+  options?: RequestInit,
+): Promise<PayrollRecord> => {
+  return customFetch<PayrollRecord>(getMarkPayrollPaidUrl(id), {
+    ...options,
+    method: "POST",
+  });
+};
+
+export const getMarkPayrollPaidMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof markPayrollPaid>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof markPayrollPaid>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  const mutationKey = ["markPayrollPaid"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof markPayrollPaid>>,
+    { id: number }
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return markPayrollPaid(id, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type MarkPayrollPaidMutationResult = NonNullable<
+  Awaited<ReturnType<typeof markPayrollPaid>>
+>;
+
+export type MarkPayrollPaidMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Mark an approved payroll record as paid
+ */
+export const useMarkPayrollPaid = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof markPayrollPaid>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof markPayrollPaid>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  return useMutation(getMarkPayrollPaidMutationOptions(options));
 };
 
 /**

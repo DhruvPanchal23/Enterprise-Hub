@@ -415,6 +415,88 @@ paths:
               schema:
                 $ref: "#/components/schemas/PayrollRecord"
 
+  /payroll/{id}/submit:
+    post:
+      operationId: submitPayroll
+      tags: [payroll]
+      summary: Submit a payroll record for admin approval
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PayrollRecord"
+
+  /payroll/{id}/approve:
+    post:
+      operationId: approvePayroll
+      tags: [payroll]
+      summary: Approve a submitted payroll record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Approved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PayrollRecord"
+
+  /payroll/{id}/reject:
+    post:
+      operationId: rejectPayroll
+      tags: [payroll]
+      summary: Reject a submitted payroll record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PayrollRejectBody"
+      responses:
+        "200":
+          description: Rejected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PayrollRecord"
+
+  /payroll/{id}/pay:
+    post:
+      operationId: markPayrollPaid
+      tags: [payroll]
+      summary: Mark an approved payroll record as paid
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Paid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PayrollRecord"
+
   # Attendance
   /attendance:
     get:
@@ -938,7 +1020,11 @@ components:
           type: number
         status:
           type: string
-          enum: [pending, approved, paid]
+          enum: [pending, submitted, approved, rejected, paid]
+        rejectionReason:
+          type: ["string", "null"]
+        submittedAt:
+          type: ["string", "null"]
         paidAt:
           type: ["string", "null"]
         createdAt:
@@ -962,7 +1048,7 @@ components:
           type: number
         status:
           type: string
-          enum: [pending, approved, paid]
+          enum: [pending, submitted, approved, rejected, paid]
 
     PayrollUpdate:
       type: object
@@ -975,8 +1061,15 @@ components:
           type: number
         status:
           type: string
-          enum: [pending, approved, paid]
+          enum: [pending, submitted, approved, rejected, paid]
         paidAt:
+          type: string
+
+    PayrollRejectBody:
+      type: object
+      required: [reason]
+      properties:
+        reason:
           type: string
 
     AttendanceRecord:

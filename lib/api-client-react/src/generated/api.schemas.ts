@@ -159,7 +159,9 @@ export type PayrollRecordStatus =
 
 export const PayrollRecordStatus = {
   pending: "pending",
+  submitted: "submitted",
   approved: "approved",
+  rejected: "rejected",
   paid: "paid",
 } as const;
 
@@ -178,6 +180,10 @@ export interface PayrollRecord {
   netPay?: number;
   status: PayrollRecordStatus;
   /** @nullable */
+  rejectionReason?: string | null;
+  /** @nullable */
+  submittedAt?: string | null;
+  /** @nullable */
   paidAt?: string | null;
   createdAt: string;
 }
@@ -187,7 +193,9 @@ export type PayrollInputStatus =
 
 export const PayrollInputStatus = {
   pending: "pending",
+  submitted: "submitted",
   approved: "approved",
+  rejected: "rejected",
   paid: "paid",
 } as const;
 
@@ -206,7 +214,9 @@ export type PayrollUpdateStatus =
 
 export const PayrollUpdateStatus = {
   pending: "pending",
+  submitted: "submitted",
   approved: "approved",
+  rejected: "rejected",
   paid: "paid",
 } as const;
 
@@ -216,6 +226,10 @@ export interface PayrollUpdate {
   deductions?: number;
   status?: PayrollUpdateStatus;
   paidAt?: string;
+}
+
+export interface PayrollRejectBody {
+  reason: string;
 }
 
 export type AttendanceRecordStatus =

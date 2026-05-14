@@ -304,7 +304,9 @@ export const ListPayrollResponseItem = zod.object({
   bonus: zod.number().optional(),
   deductions: zod.number().optional(),
   netPay: zod.number().optional(),
-  status: zod.enum(["pending", "approved", "paid"]),
+  status: zod.enum(["pending", "submitted", "approved", "rejected", "paid"]),
+  rejectionReason: zod.string().nullish(),
+  submittedAt: zod.string().nullish(),
   paidAt: zod.string().nullish(),
   createdAt: zod.string(),
 });
@@ -320,7 +322,9 @@ export const CreatePayrollBody = zod.object({
   baseSalary: zod.number(),
   bonus: zod.number().optional(),
   deductions: zod.number().optional(),
-  status: zod.enum(["pending", "approved", "paid"]).optional(),
+  status: zod
+    .enum(["pending", "submitted", "approved", "rejected", "paid"])
+    .optional(),
 });
 
 /**
@@ -341,7 +345,9 @@ export const GetPayrollResponse = zod.object({
   bonus: zod.number().optional(),
   deductions: zod.number().optional(),
   netPay: zod.number().optional(),
-  status: zod.enum(["pending", "approved", "paid"]),
+  status: zod.enum(["pending", "submitted", "approved", "rejected", "paid"]),
+  rejectionReason: zod.string().nullish(),
+  submittedAt: zod.string().nullish(),
   paidAt: zod.string().nullish(),
   createdAt: zod.string(),
 });
@@ -357,7 +363,9 @@ export const UpdatePayrollBody = zod.object({
   baseSalary: zod.number().optional(),
   bonus: zod.number().optional(),
   deductions: zod.number().optional(),
-  status: zod.enum(["pending", "approved", "paid"]).optional(),
+  status: zod
+    .enum(["pending", "submitted", "approved", "rejected", "paid"])
+    .optional(),
   paidAt: zod.string().optional(),
 });
 
@@ -372,7 +380,113 @@ export const UpdatePayrollResponse = zod.object({
   bonus: zod.number().optional(),
   deductions: zod.number().optional(),
   netPay: zod.number().optional(),
-  status: zod.enum(["pending", "approved", "paid"]),
+  status: zod.enum(["pending", "submitted", "approved", "rejected", "paid"]),
+  rejectionReason: zod.string().nullish(),
+  submittedAt: zod.string().nullish(),
+  paidAt: zod.string().nullish(),
+  createdAt: zod.string(),
+});
+
+/**
+ * @summary Submit a payroll record for admin approval
+ */
+export const SubmitPayrollParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const SubmitPayrollResponse = zod.object({
+  id: zod.number(),
+  employeeId: zod.number(),
+  employeeName: zod.string().nullish(),
+  departmentName: zod.string().nullish(),
+  month: zod.number(),
+  year: zod.number(),
+  baseSalary: zod.number(),
+  bonus: zod.number().optional(),
+  deductions: zod.number().optional(),
+  netPay: zod.number().optional(),
+  status: zod.enum(["pending", "submitted", "approved", "rejected", "paid"]),
+  rejectionReason: zod.string().nullish(),
+  submittedAt: zod.string().nullish(),
+  paidAt: zod.string().nullish(),
+  createdAt: zod.string(),
+});
+
+/**
+ * @summary Approve a submitted payroll record
+ */
+export const ApprovePayrollParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const ApprovePayrollResponse = zod.object({
+  id: zod.number(),
+  employeeId: zod.number(),
+  employeeName: zod.string().nullish(),
+  departmentName: zod.string().nullish(),
+  month: zod.number(),
+  year: zod.number(),
+  baseSalary: zod.number(),
+  bonus: zod.number().optional(),
+  deductions: zod.number().optional(),
+  netPay: zod.number().optional(),
+  status: zod.enum(["pending", "submitted", "approved", "rejected", "paid"]),
+  rejectionReason: zod.string().nullish(),
+  submittedAt: zod.string().nullish(),
+  paidAt: zod.string().nullish(),
+  createdAt: zod.string(),
+});
+
+/**
+ * @summary Reject a submitted payroll record
+ */
+export const RejectPayrollParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const RejectPayrollBody = zod.object({
+  reason: zod.string(),
+});
+
+export const RejectPayrollResponse = zod.object({
+  id: zod.number(),
+  employeeId: zod.number(),
+  employeeName: zod.string().nullish(),
+  departmentName: zod.string().nullish(),
+  month: zod.number(),
+  year: zod.number(),
+  baseSalary: zod.number(),
+  bonus: zod.number().optional(),
+  deductions: zod.number().optional(),
+  netPay: zod.number().optional(),
+  status: zod.enum(["pending", "submitted", "approved", "rejected", "paid"]),
+  rejectionReason: zod.string().nullish(),
+  submittedAt: zod.string().nullish(),
+  paidAt: zod.string().nullish(),
+  createdAt: zod.string(),
+});
+
+/**
+ * @summary Mark an approved payroll record as paid
+ */
+export const MarkPayrollPaidParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const MarkPayrollPaidResponse = zod.object({
+  id: zod.number(),
+  employeeId: zod.number(),
+  employeeName: zod.string().nullish(),
+  departmentName: zod.string().nullish(),
+  month: zod.number(),
+  year: zod.number(),
+  baseSalary: zod.number(),
+  bonus: zod.number().optional(),
+  deductions: zod.number().optional(),
+  netPay: zod.number().optional(),
+  status: zod.enum(["pending", "submitted", "approved", "rejected", "paid"]),
+  rejectionReason: zod.string().nullish(),
+  submittedAt: zod.string().nullish(),
   paidAt: zod.string().nullish(),
   createdAt: zod.string(),
 });

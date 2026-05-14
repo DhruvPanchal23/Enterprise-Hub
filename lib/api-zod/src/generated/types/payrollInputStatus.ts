@@ -11,6 +11,8 @@ export type PayrollInputStatus =
 
 export const PayrollInputStatus = {
   pending: "pending",
+  submitted: "submitted",
   approved: "approved",
+  rejected: "rejected",
   paid: "paid",
 } as const;

@@ -38,6 +38,7 @@ export * from "./payrollInput";
 export * from "./payrollInputStatus";
 export * from "./payrollRecord";
 export * from "./payrollRecordStatus";
+export * from "./payrollRejectBody";
 export * from "./payrollUpdate";
 export * from "./payrollUpdateStatus";
 export * from "./roleChangeLogEntry";

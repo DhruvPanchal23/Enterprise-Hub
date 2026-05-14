@@ -22,6 +22,10 @@ export interface PayrollRecord {
   netPay?: number;
   status: PayrollRecordStatus;
   /** @nullable */
+  rejectionReason?: string | null;
+  /** @nullable */
+  submittedAt?: string | null;
+  /** @nullable */
   paidAt?: string | null;
   createdAt: string;
 }

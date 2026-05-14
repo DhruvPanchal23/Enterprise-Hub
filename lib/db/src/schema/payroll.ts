@@ -11,6 +11,8 @@ export const payrollTable = pgTable("payroll", {
   bonus: numeric("bonus", { precision: 12, scale: 2 }).notNull().default("0"),
   deductions: numeric("deductions", { precision: 12, scale: 2 }).notNull().default("0"),
   status: text("status").notNull().default("pending"),
+  rejectionReason: text("rejection_reason"),
+  submittedAt: timestamp("submitted_at", { withTimezone: true }),
   paidAt: timestamp("paid_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
