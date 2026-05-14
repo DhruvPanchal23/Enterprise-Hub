@@ -1,6 +1,6 @@
-# [Project name]
+# NexusERP
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+NexusERP is a scalable enterprise management platform for HR managers, department heads, and executives to manage employees, departments, payroll, attendance, workflows, and multi-branch operations with role-based access control.
 
 ## Run & Operate
 

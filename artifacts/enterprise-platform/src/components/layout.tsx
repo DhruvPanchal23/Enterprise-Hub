@@ -138,7 +138,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <main className="flex-1 flex flex-col h-screen overflow-hidden">
         <header className="h-16 border-b bg-card flex items-center px-6 shrink-0 gap-3">
           <h1 className="font-semibold text-lg text-foreground flex-1">
-            {navItems.find((i) => location === i.href || (location.startsWith(i.href) && i.href !== "/"))?.label || "NexusHR"}
+            {navItems.find((i) => location === i.href || (location.startsWith(i.href) && i.href !== "/"))?.label || "NexusERP"}
           </h1>
           {role === "admin" && (
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">

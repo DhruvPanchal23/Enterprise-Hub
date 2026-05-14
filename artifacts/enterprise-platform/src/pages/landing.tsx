@@ -19,7 +19,7 @@ export default function Landing() {
       <header className="border-b bg-card px-8 h-16 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2 font-bold text-lg text-foreground tracking-tight">
           <div className="w-6 h-6 bg-primary rounded-sm" />
-          NexusHR
+          NexusERP
         </div>
         <div className="flex items-center gap-3">
           <Link href="/sign-in">
@@ -44,7 +44,7 @@ export default function Landing() {
             Total visibility.<br />Zero friction.
           </h1>
           <p className="text-lg text-muted-foreground mb-10 max-w-lg mx-auto">
-            NexusHR gives HR managers, department heads, and executives one command center for their entire organization.
+            NexusERP gives HR managers, department heads, and executives one command center for their entire organization.
           </p>
           <div className="flex items-center justify-center gap-4">
             <Link href="/sign-up">
@@ -75,7 +75,7 @@ export default function Landing() {
       </main>
 
       <footer className="border-t px-8 h-12 flex items-center justify-center shrink-0">
-        <p className="text-xs text-muted-foreground">NexusHR Enterprise Management Platform</p>
+        <p className="text-xs text-muted-foreground">NexusERP Enterprise Management Platform</p>
       </footer>
     </div>
   );
