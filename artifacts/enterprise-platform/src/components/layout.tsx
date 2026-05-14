@@ -73,7 +73,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <SidebarHeader className="h-16 flex items-center border-b border-sidebar-border px-4">
           <div className="font-bold text-lg text-sidebar-foreground tracking-tight w-full flex items-center gap-2">
             <div className="w-6 h-6 bg-primary rounded-sm shrink-0" />
-            <span>NexusHR</span>
+            <span>NexusERP</span>
           </div>
         </SidebarHeader>
         <SidebarContent className="p-3">

@@ -179,8 +179,8 @@ function AppRoutes() {
       signInUrl={`${basePath}/sign-in`}
       signUpUrl={`${basePath}/sign-up`}
       localization={{
-        signIn: { start: { title: "Welcome back", subtitle: "Sign in to NexusHR" } },
-        signUp: { start: { title: "Create account", subtitle: "Get started with NexusHR" } },
+        signIn: { start: { title: "Welcome back", subtitle: "Sign in to NexusERP" } },
+        signUp: { start: { title: "Create account", subtitle: "Get started with NexusERP" } },
       }}
       routerPush={(to) => setLocation(stripBase(to))}
       routerReplace={(to) => setLocation(stripBase(to), { replace: true })}

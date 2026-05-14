@@ -33,3 +33,8 @@ externalPort = 8081
 [[ports]]
 localPort = 18202
 externalPort = 3000
+
+[userenv]
+
+[userenv.shared]
+RESEND_FROM_EMAIL = "onboarding@resend.dev"

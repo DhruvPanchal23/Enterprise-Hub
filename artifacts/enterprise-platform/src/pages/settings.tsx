@@ -274,7 +274,7 @@ export default function Settings() {
         <div>
           <h2 className="text-base font-semibold">User Roles</h2>
           <p className="text-sm text-muted-foreground mt-0.5">
-            Manage access levels for everyone who has signed in to NexusHR.
+            Manage access levels for everyone who has signed in to NexusERP.
           </p>
         </div>
 
